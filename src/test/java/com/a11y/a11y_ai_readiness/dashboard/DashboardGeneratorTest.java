@@ -368,7 +368,7 @@ class DashboardGeneratorTest {
             String notes = nvda.path("notes").asText();
             cards.append("""
                     <div class="nvda-card">
-                        <h4>/%s</h4>
+                        <h2>/%s</h2>
                         <p>%s</p>
                     </div>
                     """.formatted(variant, notes));
@@ -410,10 +410,10 @@ class DashboardGeneratorTest {
             String cssClass = variant.equals("accessible") ? "tree-good" : "tree-bad";
             cols.append("""
                     <div class="tree-col">
-                        <h4>%s</h4>
-                        <pre class="%s">%s</pre>
+                        <h3>%s</h3>
+                        <pre class="%s" tabindex="0" role="region" aria-label="Accessibility tree of %s">%s</pre>
                     </div>
-                    """.formatted(path, cssClass, escapeHtml(node.path("snapshot").asText())));
+                    """.formatted(path, cssClass, path, escapeHtml(node.path("snapshot").asText())));
         }
         return cols.toString();
     }
@@ -810,7 +810,7 @@ class DashboardGeneratorTest {
             .subtitle { color: #555; margin-top: 0; }
             h2 { border-bottom: 2px solid #eee; padding-bottom: 0.4rem; }
             .lead { color: #444; }
-            .note { color: #777; font-size: 0.88em; font-style: italic; }
+            .note { color: #595959; font-size: 0.88em; font-style: italic; }
             section { margin-bottom: 3rem; }
 
             .headline { background: #f7f9fc; border: 1px solid #dde5f0; border-radius: 12px; padding: 1.75rem; }
@@ -821,13 +821,13 @@ class DashboardGeneratorTest {
             .matrix-badge { font-size: 0.95em; padding: 0.3rem 0.7rem; }
             .nvda-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1rem; margin-top: 1rem; }
             .nvda-card { background: #fff; border: 1px solid #dde5f0; border-radius: 8px; padding: 0.9rem 1rem; }
-            .nvda-card h4 { margin: 0 0 0.4rem; font-family: ui-monospace, monospace; }
+            .nvda-card h2 { margin: 0 0 0.4rem; padding: 0; border: 0; font-size: 1em; font-family: ui-monospace, monospace; }
             .nvda-card p { margin: 0; color: #444; font-size: 0.92em; line-height: 1.45; }
 
             .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 1.5rem; }
             .card { border: 1px solid #ddd; border-radius: 8px; padding: 1.25rem; }
             .card h3 { margin-top: 0; text-transform: capitalize; }
-            .card .model { font-weight: normal; color: #777; font-size: 0.85em; }
+            .card .model { font-weight: normal; color: #595959; font-size: 0.85em; }
             .variant-row { display: grid; grid-template-columns: 6rem 1fr auto auto auto; align-items: center; gap: 0.6rem; padding: 0.5rem 0; border-top: 1px solid #f0f0f0; }
             .variant-row:first-of-type { border-top: none; }
             .variant-name { font-family: ui-monospace, monospace; font-weight: 600; }
@@ -837,7 +837,7 @@ class DashboardGeneratorTest {
             .badge.success { background: #e3f7e8; color: #1c7a34; }
             .badge.fail { background: #fde8e8; color: #b3261e; }
             .badge.partial { background: #fff4e0; color: #a15c00; }
-            .badge.missing { background: #eee; color: #777; }
+            .badge.missing { background: #eee; color: #595959; }
             .bar-track { grid-column: 1 / -1; height: 6px; background: #f0f0f0; border-radius: 3px; overflow: hidden; }
             .bar { height: 100%; background: #0b5fff; }
             .defect-table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
@@ -861,8 +861,9 @@ class DashboardGeneratorTest {
             .h2h-value { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
             .h2h-ratio { color: #a15c00; font-size: 0.85em; font-weight: 600; margin-top: 0.2rem; text-align: right; }
             .tree-compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 1.5rem; margin-top: 1rem; }
-            .tree-col h4 { margin: 0 0 0.4rem; font-family: ui-monospace, monospace; font-weight: 600; }
+            .tree-col h3 { margin: 0 0 0.4rem; font-size: 1em; font-family: ui-monospace, monospace; font-weight: 600; }
             .tree-col pre { margin: 0; padding: 0.9rem; border-radius: 8px; font-family: ui-monospace, monospace; font-size: 0.78em; line-height: 1.5; white-space: pre-wrap; word-break: break-word; max-height: 26rem; overflow-y: auto; }
+            .tree-col pre:focus-visible { outline: 3px solid #0043CE; outline-offset: 2px; }
             .tree-good { background: #f0f9f2; color: #14532d; border: 1px solid #cdebd5; }
             .tree-bad { background: #fdecea; color: #7a1c15; border: 1px solid #f6cdc8; }
             .tree-details { margin-top: 1.25rem; }
@@ -872,13 +873,13 @@ class DashboardGeneratorTest {
             .steps-card h3 { margin-top: 0; font-family: ui-monospace, monospace; }
             .steps-table { width: 100%; border-collapse: collapse; font-size: 0.88em; }
             .steps-table th, .steps-table td { text-align: left; padding: 0.5rem 0.4rem; border-bottom: 1px solid #f0f0f0; vertical-align: top; }
-            .steps-table td:last-child { color: #777; font-size: 0.9em; white-space: nowrap; }
+            .steps-table td:last-child { color: #595959; font-size: 0.9em; white-space: nowrap; }
             .axe-table { width: 100%; border-collapse: collapse; }
             .axe-table th, .axe-table td { text-align: left; padding: 0.6rem 0.5rem; border-bottom: 1px solid #eee; }
             .axe-table tr.clean td:nth-child(2) { color: #1c7a34; font-weight: 600; }
             .axe-table tr.violations td:nth-child(2) { color: #b3261e; font-weight: 600; }
-            .axe-table tr.missing { color: #999; font-style: italic; }
-            footer { color: #888; font-size: 0.85em; border-top: 1px solid #eee; padding-top: 1rem; }
+            .axe-table tr.missing { color: #595959; font-style: italic; }
+            footer { color: #595959; font-size: 0.85em; border-top: 1px solid #eee; padding-top: 1rem; }
             code { background: #f5f5f5; padding: 0.1em 0.35em; border-radius: 4px; font-size: 0.9em; }
             """;
 }
