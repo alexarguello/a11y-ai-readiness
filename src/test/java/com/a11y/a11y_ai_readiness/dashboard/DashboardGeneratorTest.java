@@ -921,11 +921,11 @@ class DashboardGeneratorTest {
             """;
 
     private static final String HUB_BAR = """
-            <nav class="hubbar" aria-label="Accessibility Hub">
+            <nav class="hubbar" aria-label="A11YHub">
                 <p>From the talk <em>Why AI Agents Struggle With Your Java Web App</em> &mdash;
                    JCON at IBM TechXchange, October 2026.</p>
                 <ul>
-                    <li><a href="https://alexarguello.github.io/accessibility-hub/">Accessibility Hub home</a></li>
+                    <li><a href="https://alexarguello.github.io/accessibility-hub/">A11YHub home</a></li>
                     <li><a href="https://alexarguello.github.io/accessibility-hub/docs/for-developers/accessible-api-design-guide/">Accessible API design for developers</a></li>
                     <li><a href="https://alexarguello.github.io/accessibility-hub/docs/resources/">All resources</a></li>
                     <li><a href="https://github.com/alexarguello/a11y-ai-readiness">Source, and how to run it yourself</a></li>
